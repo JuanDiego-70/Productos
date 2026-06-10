@@ -23,7 +23,7 @@
         <div class="container-fluid px-4">
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ route('productos.index') }}">
                 <i class="bi bi-box-seam text-white"></i>
-                <span class="logo-gradiente">Examen Práctico</span>
+                <span class="logo-gradiente">Gestión de Productos</span>
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
@@ -55,7 +55,7 @@
     <footer class="footer text-white text-center py-4 mt-auto shadow-lg" style="background-color: #0f172a; border-top: 1px solid #1e293b;">
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
             <div class="text-white-50">
-                © 2026 EXAMEN PRÁCTICO DE PROYECTO WEB <span class="badge-practicantes text-uppercase ms-1">Para Practicantes</span>
+                © 2026 PROYECTO EN LARAVEL <span class="badge-practicantes text-uppercase ms-1">JUAN DIEGO E. ROJAS </span>
             </div>
             <div class="fw-bold text-white opacity-75">
                 Softura Solutions
