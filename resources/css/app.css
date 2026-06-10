@@ -1,4 +1,7 @@
-@import 'tailwindcss';
+/* Importamos Tailwind v4 modularmente SIN incluir 'base' para apagar el Preflight */
+@import 'tailwindcss/theme';
+@import 'tailwindcss/utilities';
+
 @import '../../vendor/livewire/flux/dist/flux.css';
 
 @source '../views';
@@ -11,39 +14,28 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-    --color-zinc-50: #fafafa;
-    --color-zinc-100: #f5f5f5;
-    --color-zinc-200: #e5e5e5;
-    --color-zinc-300: #d4d4d4;
-    --color-zinc-400: #a3a3a3;
-    --color-zinc-500: #737373;
-    --color-zinc-600: #525252;
-    --color-zinc-700: #404040;
-    --color-zinc-800: #262626;
-    --color-zinc-900: #171717;
-    --color-zinc-950: #0a0a0a;
+    --zinc-50: #fafafa;
+    --zinc-100: #f5f5f5;
+    --zinc-200: #e5e5e5;
+    --zinc-300: #d4d4d4;
+    --zinc-400: #a3a3a3;
+    --zinc-500: #737373;
+    --zinc-600: #525252;
+    --zinc-700: #404040;
+    --zinc-800: #262626;
+    --zinc-900: #171717;
+    --zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
-    --color-accent-foreground: var(--color-white);
+    --color-accent: var(--zinc-800);
+    --color-accent-content: var(--zinc-800);
+    --color-accent-foreground: #ffffff;
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
-    }
-}
-
-@layer base {
-
-    *,
-    ::after,
-    ::before,
-    ::backdrop,
-    ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
+        --color-accent: #ffffff;
+        --color-accent-content: #ffffff;
+        --color-accent-foreground: var(--zinc-800);
     }
 }
 
@@ -52,7 +44,7 @@
 }
 
 [data-flux-label] {
-    @apply  !mb-0 !leading-tight;
+    @apply !mb-0 !leading-tight;
 }
 
 input:focus[data-flux-control],
@@ -61,6 +53,116 @@ select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
 
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */
+/* ==========================================================================
+   ESTILOS PERSONALIZADOS DE LA PLANTILLA GENERAL (BOOTSTRAP ADAPTADO)
+   ========================================================================== */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: radial-gradient(at top right, #f8fafc, #e2e8f0) !important;
+    font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+.navbar a {
+    text-decoration: none !important;
+}
+
+.logo-gradiente {
+    background: linear-gradient(to right, #ffffff 70%, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.enlace-menu {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.enlace-menu:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.enlace-menu.activo {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+/* CONFIGURACIÓN DEL CONTENEDOR DE FONDO BLANCO DILATABLE */
+.contenedor-dinamico {
+    width: 100%;
+    max-width: var(--container-width, 1300px);
+    margin-left: auto;
+    margin-right: auto;
+    transition: max-width 0.3s ease;
+}
+
+.contenedor-principal {
+    position: relative;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06) !important;
+}
+
+.contenedor-principal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #0f52ba, #3b82f6);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+.badge-practicantes {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   CORRECCIÓN DE VISIBILIDAD PARA EL MENÚ DE BOOTSTRAP (CON CONFLICTO TAILWIND)
+   ========================================================================== */
+
+/* Fuerza a que los textos del menú no se vuelvan transparentes ni invisibles */
+.enlace-menu {
+    display: inline-block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Evita que Tailwind colapse o esconda el contenedor interno del navbar de Bootstrap */
+.navbar-collapse.collapse {
+    display: flex !important;
+    flex-basis: auto;
+}
+
+/* Alinea la lista de enlaces de manera correcta */
+.navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    list-style: none !important;
+}
+
+/* En pantallas pequeñas, permite que se apilen si es necesario */
+@media (max-width: 991.98px) {
+    .navbar-collapse.collapse {
+        flex-direction: column !important;
+    }
+
+    .navbar-nav {
+        flex-direction: column !important;
+    }
+}
